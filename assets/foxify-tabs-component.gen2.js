@@ -12,7 +12,7 @@ class XTabs extends HTMLElement {
       outline: 'x-gs-outline-button',
     };
     this.waitForUtils(() => {
-      this.domNodes = window.Foxify.Utils.queryDomNodes(this.selectors, this);
+      this.domNodes = this.getOwnDomNodes(window.Foxify.Utils.queryDomNodes(this.selectors, this));
       this.selectedIndex = 0;
       this.selectedTab = this.domNodes.tabPanels[this.selectedIndex];
 
@@ -24,6 +24,17 @@ class XTabs extends HTMLElement {
         detail: { selectedTab: this.selectedTab },
       });
     });
+  }
+
+  getOwnDomNodes(domNodes) {
+    const isOwnNode = (node) => node.closest('x-tabs, x-tabs-component') === this;
+    return {
+      ...domNodes,
+      tabHeader: domNodes.tabHeader && isOwnNode(domNodes.tabHeader) ? domNodes.tabHeader : null,
+      tabNavGroup: domNodes.tabNavGroup && isOwnNode(domNodes.tabNavGroup) ? domNodes.tabNavGroup : null,
+      tabNavs: domNodes.tabNavs.filter(isOwnNode),
+      tabPanels: domNodes.tabPanels.filter(isOwnNode),
+    };
   }
 
   waitForUtils(callback) {

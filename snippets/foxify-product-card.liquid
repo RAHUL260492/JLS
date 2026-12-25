@@ -395,7 +395,7 @@
         {% endif %}
       </div>
       {% if productCard.content != blank and show_content %}
-        <div class='{{ prefix_class }}product-card__extra-content'>{{ productCard.content }}</div>
+        <div class='{{ prefix_class }}product-card__extra-content'>{{ productCard.content | escape }}</div>
       {% endif %}
       {% unless content == blank %}
         <div class='{{ prefix_class }}product-card__extra-content'>{{- content -}}</div>

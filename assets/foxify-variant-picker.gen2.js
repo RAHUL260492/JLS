@@ -117,7 +117,7 @@ if (!customElements.get('x-variant-picker')) {
 
     getSelectedVariant(productInfoNode) {
       const selectedVariant = productInfoNode.querySelector('#foxify-selected-variant')?.innerHTML;
-      return !!selectedVariant ? JSON.parse(selectedVariant) : null;
+      return selectedVariant ? JSON.parse(selectedVariant) : null;
     }
 
     onVariantChange(target) {
